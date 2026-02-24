@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | BookNest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-1"></div>
+    <div class="ambient ambient-2"></div>
+    <%- include('partials/header') %>
+
+    <main class="shell">
+      <section class="hero glass-panel">
+        <p class="eyebrow">Premium Book Store</p>
+        <h1>BookNest Library</h1>
+        <p>
+          Discover books for coders, dreamers, exam toppers, and college achievers.
+        </p>
+      </section>
+
+      <% if (orderPlaced) { %>
+      <div class="notify">Order placed successfully. Thank you for shopping with BookNest.</div>
+      <% } %>
+      <% if (loginSuccess) { %>
+      <div class="notify">Login successful. Welcome back to BookNest.</div>
+      <% } %>
+
+      <section class="glass-panel controls">
+        <form action="/" method="GET" class="search-wrap">
+          <input
+            type="text"
+            name="search"
+            placeholder="Search by book name"
+            value="<%= search %>"
+          />
+          <button type="submit">Search</button>
+        </form>
+
+        <div class="categories">
+          <a href="/?search=<%= encodeURIComponent(search) %>" class="chip <%= activeCategory === 'All' ? 'active' : '' %>">All</a>
+          <% categories.forEach((cat) => { %>
+          <a
+            href="/?category=<%= encodeURIComponent(cat) %>&search=<%= encodeURIComponent(search) %>"
+            class="chip <%= activeCategory === cat ? 'active' : '' %>"
+            ><%= cat %></a
+          >
+          <% }) %>
+        </div>
+      </section>
+
+      <section class="book-grid">
+        <% if (!books.length) { %>
+        <div class="empty-state glass-panel">No books matched your search.</div>
+        <% } %>
+
+        <% books.forEach((book) => { %>
+        <article class="book-card neo-card">
+          <img src="<%= book.cover %>" alt="<%= book.title %>" />
+          <div class="book-body">
+            <p class="category"><%= book.category %></p>
+            <h3><%= book.title %></h3>
+            <p class="author">By <%= book.author %></p>
+            <p class="price">Rs <%= book.price %></p>
+            <div class="actions">
+              <a href="/books/<%= book.id %>" class="btn btn-outline">Details</a>
+              <form method="POST" action="/cart/add/<%= book.id %>">
+                <button class="btn" type="submit">Add to Cart</button>
+              </form>
+            </div>
+          </div>
+        </article>
+        <% }) %>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+  </body>
+</html>

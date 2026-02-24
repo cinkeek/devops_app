@@ -1,0 +1,16 @@
+<nav class="top-nav shell">
+  <a class="brand" href="/">
+    <span class="brand-mark">BN</span>
+    <span>BookNest</span>
+  </a>
+  <div class="nav-links">
+    <a href="/">Books</a>
+    <a href="/cart">Cart (<%= cartCount %>)</a>
+    <% if (currentUser) { %>
+    <form method="POST" action="/logout" class="inline-form">
+      <button type="submit" class="nav-btn">Logout</button>
+    </form>
+    <span class="nav-user">@<%= currentUser.username %></span>
+    <% } %>
+  </div>
+</nav>

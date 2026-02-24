@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | BookNest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-1"></div>
+    <div class="ambient ambient-2"></div>
+    <%- include('partials/header') %>
+
+    <main class="shell checkout-wrap">
+      <section class="glass-panel checkout-layout">
+        <section>
+          <h1>Payment Details</h1>
+          <form method="POST" action="/order/place" class="checkout-form">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" name="fullName" type="text" value="<%= formData.fullName %>" />
+            <% if (errors.fullName) { %><p class="error-text"><%= errors.fullName %></p><% } %>
+
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="text" value="<%= formData.phone %>" />
+            <% if (errors.phone) { %><p class="error-text"><%= errors.phone %></p><% } %>
+
+            <label for="address">Delivery Address</label>
+            <textarea id="address" name="address" rows="3"><%= formData.address %></textarea>
+            <% if (errors.address) { %><p class="error-text"><%= errors.address %></p><% } %>
+
+            <p class="pay-title">Select Payment Mode</p>
+            <% if (errors.paymentMode) { %><p class="error-text"><%= errors.paymentMode %></p><% } %>
+            <div class="pay-mode-grid">
+              <% paymentModes.forEach((mode) => { %>
+              <label class="pay-option">
+                <input
+                  type="radio"
+                  name="paymentMode"
+                  value="<%= mode %>"
+                  <%= formData.paymentMode === mode ? "checked" : "" %>
+                />
+                <span><%= mode.replace("_", " ") %></span>
+              </label>
+              <% }) %>
+            </div>
+
+            <div class="mode-fields" data-mode="UPI">
+              <label for="upiId">UPI ID</label>
+              <input id="upiId" name="upiId" type="text" placeholder="name@bank" value="<%= formData.upiId %>" />
+              <% if (errors.upiId) { %><p class="error-text"><%= errors.upiId %></p><% } %>
+            </div>
+
+            <div class="mode-fields" data-mode="CARD">
+              <label for="cardName">Cardholder Name</label>
+              <input id="cardName" name="cardName" type="text" value="<%= formData.cardName %>" />
+              <% if (errors.cardName) { %><p class="error-text"><%= errors.cardName %></p><% } %>
+
+              <label for="cardNumber">Card Number</label>
+              <input id="cardNumber" name="cardNumber" type="text" value="<%= formData.cardNumber %>" />
+              <% if (errors.cardNumber) { %><p class="error-text"><%= errors.cardNumber %></p><% } %>
+
+              <div class="row-two">
+                <div>
+                  <label for="expiry">Expiry (MM/YY)</label>
+                  <input id="expiry" name="expiry" type="text" placeholder="MM/YY" value="<%= formData.expiry %>" />
+                  <% if (errors.expiry) { %><p class="error-text"><%= errors.expiry %></p><% } %>
+                </div>
+                <div>
+                  <label for="cvv">CVV</label>
+                  <input id="cvv" name="cvv" type="password" value="<%= formData.cvv %>" />
+                  <% if (errors.cvv) { %><p class="error-text"><%= errors.cvv %></p><% } %>
+                </div>
+              </div>
+            </div>
+
+            <div class="mode-fields" data-mode="NET_BANKING">
+              <label for="bankName">Bank Name</label>
+              <select id="bankName" name="bankName">
+                <option value="">Select bank</option>
+                <option value="SBI" <%= formData.bankName === "SBI" ? "selected" : "" %>>SBI</option>
+                <option value="HDFC" <%= formData.bankName === "HDFC" ? "selected" : "" %>>HDFC</option>
+                <option value="ICICI" <%= formData.bankName === "ICICI" ? "selected" : "" %>>ICICI</option>
+                <option value="AXIS" <%= formData.bankName === "AXIS" ? "selected" : "" %>>Axis</option>
+              </select>
+              <% if (errors.bankName) { %><p class="error-text"><%= errors.bankName %></p><% } %>
+            </div>
+
+            <div class="mode-fields" data-mode="WALLET">
+              <label for="walletName">Wallet Provider</label>
+              <select id="walletName" name="walletName">
+                <option value="">Select wallet</option>
+                <option value="Paytm" <%= formData.walletName === "Paytm" ? "selected" : "" %>>Paytm</option>
+                <option value="PhonePe" <%= formData.walletName === "PhonePe" ? "selected" : "" %>>PhonePe</option>
+                <option value="AmazonPay" <%= formData.walletName === "AmazonPay" ? "selected" : "" %>>Amazon Pay</option>
+              </select>
+              <% if (errors.walletName) { %><p class="error-text"><%= errors.walletName %></p><% } %>
+            </div>
+
+            <div class="checkout-actions">
+              <a href="/cart" class="btn btn-outline">Back to Cart</a>
+              <button class="btn" type="submit">Pay & Place Order</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="summary neo-card">
+          <h3>Order Summary</h3>
+          <p>Items: <%= cartItems.length %></p>
+          <p>Subtotal: Rs <%= subtotal %></p>
+          <p>Delivery: Rs <%= delivery %></p>
+          <p class="sum">Total: Rs <%= total %></p>
+        </aside>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <script>
+      (function () {
+        const radios = Array.from(document.querySelectorAll('input[name="paymentMode"]'));
+        const modeBlocks = Array.from(document.querySelectorAll(".mode-fields"));
+
+        function updateModeBlocks() {
+          const checked = document.querySelector('input[name="paymentMode"]:checked');
+          const mode = checked ? checked.value : "COD";
+          modeBlocks.forEach((block) => {
+            block.style.display = block.dataset.mode === mode ? "grid" : "none";
+          });
+        }
+
+        radios.forEach((radio) => radio.addEventListener("change", updateModeBlocks));
+        updateModeBlocks();
+      })();
+    </script>
+  </body>
+</html>

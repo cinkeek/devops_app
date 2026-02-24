@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | BookNest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-1"></div>
+    <div class="ambient ambient-2"></div>
+    <%- include('partials/header') %>
+
+    <main class="shell auth-wrap">
+      <section class="glass-panel auth-card">
+        <h1>Create Account</h1>
+
+        <form method="POST" action="/signup" class="auth-form">
+          <input type="hidden" name="next" value="<%= next %>" />
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" value="<%= formData.name %>" />
+          <% if (errors.name) { %><p class="error-text"><%= errors.name %></p><% } %>
+
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" value="<%= formData.username %>" />
+          <% if (errors.username) { %><p class="error-text"><%= errors.username %></p><% } %>
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" />
+          <% if (errors.password) { %><p class="error-text"><%= errors.password %></p><% } %>
+
+          <label for="confirmPassword">Confirm Password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" />
+          <% if (errors.confirmPassword) { %><p class="error-text"><%= errors.confirmPassword %></p><% } %>
+
+          <button class="btn" type="submit">Sign Up</button>
+        </form>
+
+        <p class="auth-alt">
+          Already have an account? <a href="/login?next=<%= encodeURIComponent(next) %>">Login</a>
+        </p>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+  </body>
+</html>

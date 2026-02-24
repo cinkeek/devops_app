@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | BookNest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-1"></div>
+    <div class="ambient ambient-2"></div>
+    <%- include('partials/header') %>
+
+    <main class="shell auth-wrap">
+      <section class="glass-panel auth-card">
+        <h1>Login</h1>
+        <% if (signupSuccess) { %>
+        <div class="notify">Account created successfully. Please login.</div>
+        <% } %>
+        <% if (authRequired) { %>
+        <div class="notify warn">Please login to continue.</div>
+        <% } %>
+        <% if (errors.credentials) { %>
+        <p class="error-text"><%= errors.credentials %></p>
+        <% } %>
+
+        <form method="POST" action="/login" class="auth-form">
+          <input type="hidden" name="next" value="<%= next %>" />
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" value="<%= formData.username %>" />
+          <% if (errors.username) { %><p class="error-text"><%= errors.username %></p><% } %>
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" />
+          <% if (errors.password) { %><p class="error-text"><%= errors.password %></p><% } %>
+
+          <button class="btn" type="submit">Login</button>
+        </form>
+
+        <p class="auth-alt">
+          New here? <a href="/signup?next=<%= encodeURIComponent(next) %>">Create an account</a>
+        </p>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+  </body>
+</html>

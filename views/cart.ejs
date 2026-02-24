@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | BookNest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-1"></div>
+    <div class="ambient ambient-2"></div>
+    <%- include('partials/header') %>
+
+    <main class="shell cart-wrap">
+      <section class="glass-panel">
+        <h1>Your Cart</h1>
+
+        <% if (!cartItems.length) { %>
+        <p class="empty-state">Your cart is empty. Start adding books you love.</p>
+        <a href="/" class="btn">Browse Books</a>
+        <% } else { %>
+        <div class="cart-list">
+          <% cartItems.forEach((item) => { %>
+          <article class="cart-item neo-card">
+            <img src="<%= item.cover %>" alt="<%= item.title %>" />
+            <div>
+              <h3><%= item.title %></h3>
+              <p>Qty: <%= item.qty %></p>
+              <p>Rs <%= item.price %> each</p>
+            </div>
+            <div class="cart-side">
+              <p>Rs <%= item.price * item.qty %></p>
+              <form method="POST" action="/cart/remove/<%= item.id %>">
+                <button class="btn btn-outline" type="submit">Remove</button>
+              </form>
+            </div>
+          </article>
+          <% }) %>
+        </div>
+
+        <aside class="summary neo-card">
+          <h3>Order Summary</h3>
+          <p>Subtotal: Rs <%= subtotal %></p>
+          <p>Delivery: Rs <%= delivery %></p>
+          <p class="sum">Total: Rs <%= total %></p>
+          <a href="/checkout" class="btn">Proceed to Payment</a>
+        </aside>
+        <% } %>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+  </body>
+</html>
